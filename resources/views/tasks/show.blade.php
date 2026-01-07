@@ -1,10 +1,10 @@
 @extends('layouts.app')
 @section('title')
-    {{ $task->title }} - Task Details
+    {{ $task->title }} - Chi tiết công việc
 @endsection
 @section('content')
     <div class="container">
-        <h2 class="mb-4 shadow-sm p-3 rounded bg-white text-center">{{ $task->title }} - Task Details</h2>
+        <h2 class="mb-4 shadow-sm p-3 rounded bg-white text-center">{{ $task->title }} - Chi tiết công việc</h2>
 
         @if (session('success'))
             <div class="alert alert-success">
@@ -19,21 +19,21 @@
                             <div class="col-md-6">
                                 <h5 class="card-title">{{ $task->title }}</h5>
                                 <p class="card-text">{{ $task->description }}</p>
-                                <p class="card-text"><strong>Due Date:</strong> {{ $task->due_date }}</p>
-                                <p class="card-text"><strong>Priority:</strong> <span
-                                        class="badge {{ $task->priority == 'low' ? 'bg-success' : ($task->priority == 'medium' ? 'bg-warning' : 'bg-danger') }}">{{ ucfirst($task->priority) }}</span>
+                                <p class="card-text"><strong>Hạn chót:</strong> {{ $task->due_date }}</p>
+                                <p class="card-text"><strong>Mức độ ưu tiên:</strong> <span
+                                        class="badge {{ $task->priority == 'Thấp' ? 'bg-success' : ($task->priority == 'Trung bình' ? 'bg-warning' : 'bg-danger') }}">{{ ucfirst($task->priority) }}</span>
                                 </p>
-                                <p class="card-text"><strong>Status:</strong>
-                                    @if ($task->status == 'completed')
-                                        <span class="badge bg-success">Completed</span>
-                                    @elseif($task->status == 'to_do')
-                                        <span class="badge bg-primary">To Do</span>
-                                    @elseif($task->status == 'in_progress')
-                                        <span class="badge bg-warning">In Progress</span>
+                                <p class="card-text"><strong>Tình trạng:</strong>
+                                    @if ($task->status == 'Hoàn tất')
+                                        <span class="badge bg-success">Hoàn tất</span>
+                                    @elseif($task->status == 'Cần làm')
+                                        <span class="badge bg-primary">Cần làm</span>
+                                    @elseif($task->status == 'Đang làm')
+                                        <span class="badge bg-warning">Đang làm</span>
                                     @endif
                                 </p>
 
-                                <p class="card-text"><strong>Assign To:</strong> {{ $task->user->name }}</p>
+                                <p class="card-text"><strong>Giao cho:</strong> {{ $task->user->name }}</p>
 
                                 <button type="button" class="btn btn-primary" data-bs-toggle="modal"
                                     data-bs-target="#editTaskModal"> <i class="bi bi-pencil-square"></i> </button>
@@ -42,7 +42,7 @@
                             </div>
 
                             <div class="col-md-6 border-start">
-                                <h5>Time Tracker</h5>
+                                <h5>Bộ đếm giờ</h5>
                                 <div id="time-tracker">
                                     <span id="time-display">00:00:00</span>
                                     <div>
@@ -57,7 +57,7 @@
                             </div>
                             <div class="col-md-12 mt-3">
                                 <div class="d-flex justify-content-between align-items-center border-top pt-2">
-                                    <h5>Checklist</h5>
+                                    <h5>Danh sách</h5>
                                     <button type="button" class="btn btn-primary" data-bs-toggle="modal"
                                         data-bs-target="#addChecklistModal"> <i class="bi bi-plus-circle"></i> </button>
                                 </div>
@@ -142,20 +142,20 @@
                     <form id="add-checklist-form">
                         @csrf
                         <div class="modal-header">
-                            <h5 class="modal-title" id="addChecklistModalLabel">Add Checklist Item</h5>
+                            <h5 class="modal-title" id="addChecklistModalLabel">Tạo danh sách công việc</h5>
                             <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                         </div>
                         <div class="modal-body">
                             <div class="mb-3">
-                                <label for="checklist-name" class="form-label">Item Name</label>
+                                <label for="checklist-name" class="form-label">Tên công việc</label>
                                 <input type="text" name="name" id="checklist-name" class="form-control" required>
                                 <div class="invalid-feedback" id="checklist-name-error"></div>
                             </div>
                             <input type="hidden" name="task_id" id="task_id" value="{{ $task->id }}">
                         </div>
                         <div class="modal-footer">
-                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-                            <button type="submit" class="btn btn-primary">Add Item</button>
+                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Đóng</button>
+                            <button type="submit" class="btn btn-primary">Thêm công việc</button>
                         </div>
                     </form>
                 </div>
@@ -171,13 +171,13 @@
                         @csrf
                         @method('PUT')
                         <div class="modal-header">
-                            <h5 class="modal-title" id="editTaskModalLabel">Edit Task</h5>
+                            <h5 class="modal-title" id="editTaskModalLabel">Chỉnh sửa công việc</h5>
                             <button type="button" class="btn-close" data-bs-dismiss="modal"
                                 aria-label="Close"></button>
                         </div>
                         <div class="modal-body">
                             <div class="mb-3">
-                                <label for="title" class="form-label">Title</label>
+                                <label for="title" class="form-label">Tiêu đề</label>
                                 <input type="text" name="title" id="title" class="form-control"
                                     value="{{ $task->title }}" required>
                                 @error('title')
@@ -185,14 +185,14 @@
                                 @enderror
                             </div>
                             <div class="mb-3">
-                                <label for="description" class="form-label">Description</label>
+                                <label for="description" class="form-label">Mô tả</label>
                                 <textarea name="description" id="description" class="form-control">{{ $task->description }}</textarea>
                                 @error('description')
                                     <span class="text-danger">{{ $message }}</span>
                                 @enderror
                             </div>
                             <div class="mb-3">
-                                <label for="due_date" class="form-label">Due Date</label>
+                                <label for="due_date" class="form-label">Hạn chót</label>
                                 <input type="date" name="due_date" id="due_date" class="form-control"
                                     value="{{ $task->due_date }}">
                                 @error('due_date')
@@ -200,25 +200,25 @@
                                 @enderror
                             </div>
                             <div class="mb-3">
-                                <label for="priority" class="form-label">Priority</label>
+                                <label for="priority" class="form-label">Mức độ ưu tiên</label>
                                 <select name="priority" id="priority" class="form-select" required>
-                                    <option value="low" {{ $task->priority == 'low' ? 'selected' : '' }}>Low</option>
-                                    <option value="medium" {{ $task->priority == 'medium' ? 'selected' : '' }}>Medium
+                                    <option value="low" {{ $task->priority == 'Thấp' ? 'selected' : '' }}>Thấp</option>
+                                    <option value="medium" {{ $task->priority == 'Trung bình' ? 'selected' : '' }}>Trung bình
                                     </option>
-                                    <option value="high" {{ $task->priority == 'high' ? 'selected' : '' }}>High</option>
+                                    <option value="high" {{ $task->priority == 'Cao' ? 'selected' : '' }}>Cao</option>
                                 </select>
                                 @error('priority')
                                     <span class="text-danger">{{ $message }}</span>
                                 @enderror
                             </div>
                             <div class="mb-3">
-                                <label for="status" class="form-label">Status</label>
+                                <label for="status" class="form-label">Tình trạng</label>
                                 <select name="status" id="status" class="form-select" required>
-                                    <option value="to_do" {{ $task->status == 'to_do' ? 'selected' : '' }}>To Do</option>
-                                    <option value="in_progress" {{ $task->status == 'in_progress' ? 'selected' : '' }}>In
-                                        Progress</option>
-                                    <option value="completed" {{ $task->status == 'completed' ? 'selected' : '' }}>
-                                        Completed</option>
+                                    <option value="to_do" {{ $task->status == 'Cần làm' ? 'selected' : '' }}>Cần làm</option>
+                                    <option value="in_progress" {{ $task->status == 'Đóng' ? 'selected' : '' }}>Đang làm
+                                        </option>
+                                    <option value="completed" {{ $task->status == 'Hoàn tất' ? 'selected' : '' }}>
+                                    Hoàn tất</option>
                                 </select>
                                 @error('status')
                                     <span class="text-danger">{{ $message }}</span>
@@ -226,8 +226,8 @@
                             </div>
                         </div>
                         <div class="modal-footer">
-                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-                            <button type="submit" class="btn btn-primary">Update Task</button>
+                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Đóng</button>
+                            <button type="submit" class="btn btn-primary">Cập nhật</button>
                         </div>
                     </form>
                 </div>

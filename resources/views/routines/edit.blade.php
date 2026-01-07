@@ -2,14 +2,14 @@
 
 @section('content')
     <div class="container">
-        <h2 class="mb-4 shadow-sm p-3 rounded bg-white">Edit Routine</h2>
+        <h2 class="mb-4 shadow-sm p-3 rounded bg-white">Chỉnh sửa lịch thường nhật</h2>
         <div class="card border-0 shadow-sm m-auto" style="max-width: 600px;">
             <div class="card-body">
                 <form action="{{ route('routines.update', $routine->id) }}" method="POST">
                     @csrf
                     @method('PUT')
                     <div class="mb-3">
-                        <label for="title" class="form-label">Title</label>
+                        <label for="title" class="form-label">Tiêu đề</label>
                         <input type="text" name="title" id="title" class="form-control"
                             value="{{ $routine->title }}" required>
                         @error('title')
@@ -17,27 +17,27 @@
                         @enderror
                     </div>
                     <div class="mb-3">
-                        <label for="description" class="form-label">Description</label>
+                        <label for="description" class="form-label">Mô tả</label>
                         <textarea name="description" id="description" class="form-control">{{ $routine->description }}</textarea>
                         @error('description')
                             <span class="text-danger">{{ $message }}</span>
                         @enderror
                     </div>
                     <div class="mb-3">
-                        <label for="frequency" class="form-label">Frequency</label>
+                        <label for="frequency" class="form-label">Mức độ thường nhật</label>
                         <select name="frequency" id="frequency" class="form-select" required>
-                            <option value="daily" {{ $routine->frequency == 'daily' ? 'selected' : '' }}>Daily</option>
-                            <option value="weekly" {{ $routine->frequency == 'weekly' ? 'selected' : '' }}>Weekly</option>
-                            <option value="monthly" {{ $routine->frequency == 'monthly' ? 'selected' : '' }}>Monthly
+                            <option value="daily" {{ $routine->frequency == 'Hằng ngày' ? 'selected' : '' }}>Hằng ngày</option>
+                            <option value="weekly" {{ $routine->frequency == 'Hằng tuần' ? 'selected' : '' }}>Hằng tuần</option>
+                            <option value="monthly" {{ $routine->frequency == 'Hằng tháng' ? 'selected' : '' }}>Hằng tháng
                             </option>
                         </select>
                         @error('frequency')
                             <span class="text-danger">{{ $message }}</span>
                         @enderror
                     </div>
-                    <div class="mb-3" id="days" style="{{ $routine->frequency == 'daily' ? '' : 'display: none;' }}">
-                        <label class="form-label">Select Days</label>
-                        @foreach (['monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday'] as $day)
+                    <div class="mb-3" id="days" style="{{ $routine->frequency == 'Hằng ngày' ? '' : 'display: none;' }}">
+                        <label class="form-label">Chọn ngày</label>
+                        @foreach (['Thứ hai', 'Thứ ba', 'Thứ tư', 'Thứ năm', 'Thứ sáu', 'Thứ bảy', 'Chủ nhật'] as $day)
                             <div class="form-check">
                                 <input class="form-check-input" type="checkbox" name="days[]" value="{{ $day }}"
                                     id="{{ $day }}"
@@ -47,22 +47,22 @@
                         @endforeach
                     </div>
                     <div class="mb-3" id="weeks"
-                        style="{{ $routine->frequency == 'weekly' ? '' : 'display: none;' }}">
-                        <label class="form-label">Select Weeks</label>
+                        style="{{ $routine->frequency == 'Hằng tuần' ? '' : 'display: none;' }}">
+                        <label class="form-label">Chọn tuần</label>
                         @for ($i = 1; $i <= 52; $i++)
                             <div class="form-check">
                                 <input class="form-check-input" type="checkbox" name="weeks[]" value="{{ $i }}"
                                     id="week{{ $i }}"
                                     {{ in_array($i, json_decode($routine->weeks, true) ?? []) ? 'checked' : '' }}>
-                                <label class="form-check-label" for="week{{ $i }}">Week
+                                <label class="form-check-label" for="week{{ $i }}">Tuần
                                     {{ $i }}</label>
                             </div>
                         @endfor
                     </div>
                     <div class="mb-3" id="months"
-                        style="{{ $routine->frequency == 'monthly' ? '' : 'display: none;' }}">
-                        <label class="form-label">Select Months</label>
-                        @foreach (['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'] as $index => $month)
+                        style="{{ $routine->frequency == 'Hằng tháng' ? '' : 'display: none;' }}">
+                        <label class="form-label">Chọn tháng</label>
+                        @foreach (['Tháng một', 'Tháng hai', 'Tháng ba', 'Tháng tư', 'Tháng năm', 'Tháng sáu', 'Tháng bảy', 'Tháng tám', 'Tháng chín', 'Tháng mười', 'Tháng mười một', 'Tháng mười hai'] as $index => $month)
                             <div class="form-check">
                                 <input class="form-check-input" type="checkbox" name="months[]" value="{{ $index + 1 }}"
                                     id="month{{ $index + 1 }}"
@@ -72,7 +72,7 @@
                         @endforeach
                     </div>
                     <div class="mb-3">
-                        <label for="start_time" class="form-label">Start Time</label>
+                        <label for="start_time" class="form-label">Thời điểm bắt đầu</label>
                         <input type="time" name="start_time" id="start_time" class="form-control"
                             value="{{ $routine->start_time }}" required>
                         @error('start_time')
@@ -80,14 +80,14 @@
                         @enderror
                     </div>
                     <div class="mb-3">
-                        <label for="end_time" class="form-label">End Time</label>
+                        <label for="end_time" class="form-label">Thời điểm kết thúc</label>
                         <input type="time" name="end_time" id="end_time" class="form-control"
                             value="{{ $routine->end_time }}" required>
                         @error('end_time')
                             <span class="text-danger">{{ $message }}</span>
                         @enderror
                     </div>
-                    <button type="submit" class="btn btn-primary">Update Routine</button>
+                    <button type="submit" class="btn btn-primary">Cập nhật lịch thường nhật</button>
                 </form>
             </div>
         </div>

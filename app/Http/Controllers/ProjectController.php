@@ -71,6 +71,8 @@ class ProjectController extends Controller
 
     public function destroy(Project $project)
     {
+        $project->teamProjects()->detach();
+
         $project->delete();
 
         return redirect()->route('projects.index')->with('success', 'Project deleted successfully.');
@@ -82,9 +84,11 @@ class ProjectController extends Controller
             'project_id' => 'required|exists:projects,id',
             'user_id' => 'required|exists:users,id',
         ]);
-       
-        $project = Project::find($request->project_id);
-        $project->teamProjects()->attach($request->user_id);
+   
+        $project = Project::findOrFail($request->project_id);
+        $project->users()->syncWithoutDetaching([$request->user_id]);
+
         return redirect()->back()->with('success', 'User added successfully.');
     }
+
 }

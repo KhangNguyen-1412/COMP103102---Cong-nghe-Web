@@ -8,27 +8,36 @@ use Illuminate\Support\Facades\Auth;
 
 class TaskController extends Controller
 {
-    public function index(Project $project)
+    public function index()
     {
-        $tasks = $project->tasks()->get()->groupBy('status');
-        $users = $project->users()->get();  
-        return view('tasks.index', compact('project', 'tasks', 'users'));
+        $tasks = Task::all()->groupBy('status');
+        $task = Task::first(); 
+        return view('tasks.index', compact('task'));
     }
 
-    public function store(Request $request, Project $project)
+
+    public function store(Request $request)
     {
         $request->validate([
+            'project_id' => 'required|exists:projects,id',
             'user_id' => 'required|exists:users,id',
             'title' => 'required|string|max:255',
             'description' => 'nullable|string',
             'due_date' => 'nullable|date',
             'priority' => 'required|in:low,medium,high',
         ]);
-
-        $project->tasks()->create($request->all());
-
-        return redirect()->route('projects.tasks.index', $project)->with('success', 'Task created successfully.');
+    
+        $task = Task::createTask($request->all());
+        return redirect()->route('tasks.index')->with('success', 'Task created successfully.');
     }
+    public function create(Request $request)
+    {
+        $projects = Project::all(); 
+        $project_id = $request->get('project_id');
+
+        return view('tasks.create', compact('projects', 'project_id'));
+    }
+
 
     public function show(Task $task)
     {
@@ -47,7 +56,15 @@ class TaskController extends Controller
 
         $task->update($request->all());
 
-        return redirect()->route('projects.tasks.index', $task->project_id)->with('success', 'Task updated successfully.');
+        return redirect()->route('projects.tasks.index', $task)->with('success', 'Task updated successfully.');
+    }
+    public function destroy(Request $request, Task $task)
+    {
+        $project = $task->project; 
+
+        $task->delete(); 
+
+        return redirect()->route('projects.tasks.index', $project)->with('success', 'Task deleted successfully.');
     }
 
     public function updateStatus(Request $request, Task $task)

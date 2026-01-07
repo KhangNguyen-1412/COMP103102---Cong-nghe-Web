@@ -13,11 +13,11 @@ class ProjectTeam extends Model
 
     public function project()
     {
-        return $this->belongsToMany(Project::class);
+        return $this->belongsTo(Project::class);
     }
 
     public function user()
     {
-        return $this->belongsToMany(User::class, 'project_teams', 'user_id', 'project_id');
+        return $this->belongsTo(User::class);
     }
 }

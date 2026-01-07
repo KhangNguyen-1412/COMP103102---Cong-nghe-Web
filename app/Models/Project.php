@@ -29,9 +29,9 @@ class Project extends Model
         'end_date' => 'date',
     ];
 
-    public function user()
+    public function users()
     {
-        return $this->belongsTo(User::class);
+        return $this->belongsToMany(User::class, 'project_teams', 'project_id', 'user_id');
     }
 
     public function tasks()
@@ -44,7 +44,7 @@ class Project extends Model
         return $this->hasMany(File::class);
     }
 
-    public function getStatusAttribute()
+    public function getComputedStatusAttribute()
     {
         $today = Carbon::now();
 
@@ -54,19 +54,15 @@ class Project extends Model
 
         if ($this->end_date && $this->end_date->lt($today)) {
             $unfinishedTasks = $this->tasks()->where('status', '!=', 'completed')->count();
-            return $unfinishedTasks > 0 ? 'unfinished' : 'finished';
+            return $unfinishedTasks > 1 ? 'unfinished' : 'finished';
         }
 
         return 'on_going';
     }
 
+
     public function teamProjects()
     {
-        return $this->belongsToMany(ProjectTeam::class, 'project_teams', 'project_id', 'user_id');
-    }
-
-    public function users()
-    {
-        return $this->belongsToMany(User::class, 'project_teams', 'project_id', 'user_id');
+        return $this->hasMany(ProjectTeam::class, 'project_id');
     }
 }

@@ -1,6 +1,6 @@
 @extends('layouts.app')
 @section('title')
-    {{ $project->name }} - Tasks
+Công việc
 @endsection
 @section('content')
     <style>
@@ -28,7 +28,7 @@
     </style>
     <div class="container">
         <div class="bg-white align-items-center mb-4 shadow-sm p-3 rounded">
-            <h2 class="text-center">{{ $project->name }} - Tasks</h2>
+        <h2 class="text-center">Công việc của {{ auth()->user()->name }}</h2>
         </div>
 
         @if (session('success'))
@@ -41,9 +41,9 @@
             <div class="col-md-4">
                 <div class="kanban-column">
                     <div class="d-flex justify-content-between bg-primary text-white shadow-sm align-items-center px-3 py-2 rounded-top">
-                        <h4 class="text-white fw-bolder m-0">To Do</h4>
-                        <button type="button" class="btn btn-light" data-bs-toggle="modal" data-bs-target="#createTaskModal"
-                            data-status="to_do" style="padding-top: 0.5rem; padding-bottom: 0.5rem;">+</button>
+                        <h4 class="text-white fw-bolder m-0">Cần làm</h4>
+                        <a href="{{ route('tasks.create', 
+                        ['status' => 'to_do']) }}" class="btn btn-light">+</a>
                     </div>
                     
                     <div class="kanban-list" id="to_do">
@@ -67,10 +67,9 @@
             <div class="col-md-4">
                 <div class="kanban-column">
                     <div class="d-flex justify-content-between shadow-sm align-items-center bg-warning px-3 py-2 rounded-top">
-                        <h4 class="text-white fw-bolder m-0">In Progress</h4>
-                        <button type="button" class="btn btn-light" data-bs-toggle="modal"
-                            data-bs-target="#createTaskModal" data-status="in_progress"
-                            style="padding-top: 0.5rem; padding-bottom: 0.5rem;">+</button>
+                        <h4 class="text-white fw-bolder m-0">Đang làm</h4>
+                        <a href="{{ route('tasks.create', 
+                        ['status' => 'in_progress']) }}" class="btn btn-light">+</a>
                     </div>
                     
                     <div class="kanban-list" id="in_progress">
@@ -90,9 +89,9 @@
             <div class="col-md-4">
                 <div class="kanban-column">
                     <div class="d-flex justify-content-between shadow-sm align-items-center bg-success px-3 py-2 rounded-top">
-                        <h4 class="text-white fw-bolder m-0">Completed</h4>
-                        <button type="button" class="btn btn-light" data-bs-toggle="modal"
-                            data-bs-target="#createTaskModal" data-status="completed" style="padding-top: 0.5rem; padding-bottom: 0.5rem;">+</button>
+                        <h4 class="text-white fw-bolder m-0">Đã hoàn tất</h4>
+                        <a href="{{ route('tasks.create', 
+                        ['status' => 'completed']) }}" class="btn btn-light">+</a>
                     </div>
                     <div class="kanban-list" id="completed">
                         @foreach ($tasks['completed'] ?? [] as $task)
@@ -108,58 +107,56 @@
                 </div>
             </div>
         </div>
-
-        <!-- Create Task Modal -->
+        {{--
+        <!-- Create Task Model -->
         <div class="modal fade" id="createTaskModal" tabindex="-1" aria-labelledby="createTaskModalLabel"
             aria-hidden="true">
             <div class="modal-dialog">
                 <div class="modal-content">
-                    <form action="{{ route('projects.tasks.store', $project->id) }}" method="POST">
+                    <form action="{{ route('tasks.store') }}" method="POST">
                         @csrf
                         <div class="modal-header">
-                            <h5 class="modal-title" id="createTaskModalLabel">Create Task</h5>
+                            <h5 class="modal-title" id="createTaskModalLabel">Tạo công việc</h5>
                             <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                         </div>
                         <div class="modal-body">
                             <div class="mb-3">
-                                <label for="title" class="form-label">Title</label>
+                                <label for="title" class="form-label">Tiêu đề</label>
                                 <input type="text" name="title" id="title" class="form-control" required>
                                 @error('title')
                                     <span class="text-danger">{{ $message }}</span>
                                 @enderror
                             </div>
                             <div class="mb-3">
-                                <label for="description" class="form-label">Description</label>
+                                <label for="description" class="form-label">Mô tả</label>
                                 <textarea name="description" id="description" class="form-control"></textarea>
                                 @error('description')
                                     <span class="text-danger">{{ $message }}</span>
                                 @enderror
                             </div>
                             <div class="mb-3">
-                                <label for="due_date" class="form-label">Due Date</label>
+                                <label for="due_date" class="form-label">Hạn chót</label>
                                 <input type="date" name="due_date" id="due_date" class="form-control">
                                 @error('due_date')
                                     <span class="text-danger">{{ $message }}</span>
                                 @enderror
                             </div>
                             <div class="mb-3">
-                                <label for="priority" class="form-label">Priority</label>
+                                <label for="priority" class="form-label">Mức độ ưu tiên</label>
                                 <select name="priority" id="priority" class="form-select" required>
-                                    <option value="low">Low</option>
-                                    <option value="medium">Medium</option>
-                                    <option value="high">High</option>
+                                    <option value="Thấp">Thấp</option>
+                                    <option value="Trung bình">Trung bình</option>
+                                    <option value="Cao">Cao</option>
                                 </select>
                                 @error('priority')
                                     <span class="text-danger">{{ $message }}</span>
                                 @enderror
                             </div>
                             <div class="mb-3">
-                                <label for="user_id" class="form-label">Assign To</label>
+                                <label for="user_id" class="form-label">Giao cho</label>
                                 <select name="user_id" id="user_id" class="form-select">
-                                    <option value="{{auth()->user()->id}}">Self</option>
-                                    @foreach ($users as $user)  
-                                        <option value="{{$user->id}}">{{$user->name}}</option>
-                                    @endforeach
+                                    <option value="{{auth()->user()->id}}">Bản thân</option>
+                                    
                                 </select>
                                 @error('user_id')
                                     <span class="text-danger">{{ $message }}</span>
@@ -169,13 +166,13 @@
 
                         </div>
                         <div class="modal-footer">
-                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-                            <button type="submit" class="btn btn-primary">Create Task</button>
+                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Đóng</button>
+                            <button type="submit" class="btn btn-primary">Tạo công việc</button>
                         </div>
                     </form>
                 </div>
             </div>
-        </div>
+        </div> --}}
     </div>
 
     <script>

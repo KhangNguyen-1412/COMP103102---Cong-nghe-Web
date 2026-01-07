@@ -14,9 +14,19 @@ class DatabaseSeeder extends Seeder
     public function run(): void
     {
         User::factory()->create([
-            'name' => 'Arafat Hossain',
-            'email' => 'admin@example.com',
-            'password' => bcrypt('secret'),
+            'name' => 'admin',
+            'email' => 'testing@gmail.com',
+            'password' => bcrypt('adminTest'),
+        ]);
+        User::factory()->create([
+            'name' => 'user1',
+            'email' => 'kaivonshendron@gmail.com',
+            'password' => bcrypt('testing'),
+        ]);
+        User::factory()->create([
+            'name' => 'user2',
+            'email' => 'lenguyenh03@gmail.com',
+            'password' => bcrypt('123456'),
         ]);
     }
 }

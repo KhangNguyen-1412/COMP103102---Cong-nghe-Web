@@ -3,7 +3,7 @@
 @section('content')
 <div class="container">
     <div class="d-flex justify-content-between align-items-center bg-white shadow-sm p-3 rounded mb-4">
-        <h2>Reminders</h2>
+        <h2>Ghi nhớ</h2>
         <a href="{{ route('reminders.create') }}" class="btn btn-primary">Add Reminder</a>
     </div>
 
@@ -34,7 +34,7 @@
                 </div>
             </div>
         @empty
-            <p>No reminders found.</p>
+            <p>Không tìm thấy giấy ghi nhớ nào.</p>
         @endforelse
     </div>
 </div>

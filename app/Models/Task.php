@@ -9,8 +9,8 @@ class Task extends Model
     use HasFactory;
 
     protected $fillable = [
-        'user_id',
         'project_id',
+        'user_id',
         'title',
         'description',
         'due_date',
@@ -18,16 +18,30 @@ class Task extends Model
         'status',
     ];
 
+    public static function createTask($data)
+    {
+    return self::create([
+        'project_id' => $data['project_id'],
+        'user_id' => $data['user_id'],
+        'title' => $data['title'],
+        'description' => $data['description'] ?? null,
+        'due_date' => $data['due_date'] ?? null,
+        'priority' => $data['priority'] ?? 'normal',
+        'status' => $data['status'] ?? 'to_do',
+        ]);
+    }
     public function user()
     {
         return $this->belongsTo(User::class);
     }
-
     public function project()
     {
         return $this->belongsTo(Project::class);
     }
-
+    public static function getTask($id)
+    {
+        return self::find($id);
+    }
     public function getStatusColorAttribute()
     {
         switch ($this->status) {

@@ -2,7 +2,7 @@
 
 @section('content')
 <div class="container">
-    <h2 class="mb-4 shadow-sm p-3 rounded bg-white">Monthly Routines</h2>
+    <h2 class="mb-4 shadow-sm p-3 rounded bg-white">Lịch hằng tháng</h2>
 
     <div class="row">
         @forelse($monthlyRoutines as $routine)
@@ -11,7 +11,7 @@
                     <div class="card-body">
                         <h5 class="card-title">{{ $routine->title }}</h5>
                         <p class="card-text">{{ $routine->description }}</p>
-                        <p class="card-text"><strong>Months:</strong> 
+                        <p class="card-text"><strong>Tháng:</strong> 
                             {{ implode(', ', array_map(function($month) {
                                 return DateTime::createFromFormat('!m', $month)->format('F');
                             }, json_decode($routine->months, true) ?? [])) }}
@@ -19,7 +19,7 @@
                         <p class="card-text"><strong>Time:</strong> {{ $routine->start_time }} - {{ $routine->end_time }}</p>
                         <div class="d-flex justify-content-between">
                             <a href="{{ route('routines.edit', $routine->id) }}" class="btn btn-warning"><i class="bi bi-pencil"></i></a>
-                            <form action="{{ route('routines.destroy', $routine->id) }}" method="POST" onsubmit="return confirm('Are you sure you want to delete this routine?');">
+                            <form action="{{ route('routines.destroy', $routine->id) }}" method="POST" onsubmit="return confirm('Bạn có chắc muốn xóa lịch thường nhật ?');">
                                 @csrf
                                 @method('DELETE')
                                 <button type="submit" class="btn btn-danger"><i class="bi bi-trash"></i></button>
@@ -29,7 +29,7 @@
                 </div>
             </div>
         @empty
-            <p class="text-center">No monthly routines found.</p>
+            <p class="text-center">Không có lịch hằng tháng nào.</p>
         @endforelse
     </div>
 </div>

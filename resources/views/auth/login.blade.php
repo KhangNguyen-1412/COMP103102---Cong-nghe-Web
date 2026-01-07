@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Welcome to Task Manager</title>
+    <title>Chào mừng đến với Task Manager</title>
     <link rel="shortcut icon" href="{{ asset('assets/img/logo-circle.png') }}" type="image/x-icon">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -69,7 +69,7 @@
                         @csrf
                         <div class="mb-3">
                             <label for="email" class="form-label">Email</label>
-                            <input type="email" name="email" id="email" class="form-control" placeholder="admin@example.com" required autofocus>
+                            <input type="email" name="email" id="email" class="form-control" placeholder="youremail@example.com" required autofocus>
                             @error('email')
                                 <span class="text-danger">{{ $message }}</span>
                             @enderror
@@ -83,16 +83,21 @@
                         </div>
                         <div class="mb-3 form-check">
                             <input type="checkbox" name="remember" id="remember" class="form-check-input">
-                            <label for="remember" class="form-check-label">Remember Me</label>
+                            <label for="remember" class="form-check-label">Hãy nhớ tôi</label>
                         </div>
                         <div class="d-grid mb-4">
-                            <button type="submit" class="btn btn-primary">Login</button>
+                            <button type="submit" class="btn btn-primary">Đăng nhập</button>
                         </div>
+                        <div class="text-center">
+                            <span>Chưa có tài khoản?</span>
+                            <a href="{{ route('register') }}" class="btn btn-link">Đăng ký</a>
+                        </div>
+
                     </form>
                 </div>
 
                 <div class="card-footer text-center">
-                   <p>Developed by: <a class="text-decoration-none text-black" href="https://github.com/arafat-web" target="_blank">Arafat Hossain Ar</a></p>
+                   <p>Tạo ra bởi: <a class="text-decoration-none text-black" target="_blank">Laravel</a></p>
                 </div>
             </div>
         </div>
